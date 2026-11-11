@@ -1,6 +1,6 @@
 """Draw the placeholder art for the tailor's outfit stand.
 
-Reuses the helpers (supersampling, dark contour, mannequin menu icons) of draw-no-odyssey-art.py. Everything is original
+Reuses the helpers (supersampling, dark contour, mannequin menu icons) of mannequin-art-helpers.py. Everything is original
 vector art drawn with Pillow. The maintainer replaces these placeholders; the paths and sizes below must stay as they are.
 
     Textures/Things/Building/OutfitStand/TailorStand_SewingKit_{north,east,south}.png        128x128 overlay, fixed colours
@@ -24,7 +24,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 ROOT = Path(__file__).resolve().parents[1]
 
 # The existing script has a hyphen in its name, so load it by path.
-_spec = importlib.util.spec_from_file_location('draw_no_odyssey_art', Path(__file__).with_name('draw-no-odyssey-art.py'))
+_spec = importlib.util.spec_from_file_location('mannequin_art_helpers', Path(__file__).with_name('mannequin-art-helpers.py'))
 base = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(base)
 SS, OUTLINE = base.SS, base.OUTLINE

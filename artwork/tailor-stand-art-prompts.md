@@ -25,7 +25,7 @@ Export: generate large (1024 px or more), then crop to visible pixels, scale uni
   Textures/Things/Building/OutfitStand/TailorStand_SewingKit_south.png
   Textures/Things/Building/OutfitStand/TailorStand_SewingKit_north.png
   Textures/Things/Building/OutfitStand/TailorStand_SewingKit_east.png
-Then make a review sheet that composites each view over the stand placeholder (NoOdyssey/Textures/Things/Building/OutfitStand/OutfitStand_Base_*.png) at 1x and 2x on a grey background. Record the prompt, the selected source, its hash and the export recipe under artwork/tailor-stand/.
+Then make a review sheet that composites each view over Odyssey's outfit stand in game (or the stand_preview() mannequin in scripts/mannequin-art-helpers.py) at 1x and 2x on a grey background. Record the prompt, the selected source, its hash and the export recipe under artwork/tailor-stand/.
 ```
 
 ---
@@ -46,34 +46,7 @@ Views: south (front) master first, then show me. After approval, derive north (b
 Export: generate large, crop, scale uniformly once, place into 64x64. Overwrite:
   Textures/Things/Building/OutfitStand/TailorOutfitStand_MenuIcon_south.png / _north.png / _east.png
   Textures/Things/Building/OutfitStand/TailorKidOutfitStand_MenuIcon_south.png / _north.png / _east.png
-Review them at 64 px and at the build-menu size (about 54 px) beside the existing stand icons in NoOdyssey/Textures/Things/Building/OutfitStand/. Record prompt, source, hash and recipe under artwork/tailor-stand/.
+Review them at 64 px and at the build-menu size (about 54 px) beside Odyssey's outfit stand icons in the build menu. Record prompt, source, hash and recipe under artwork/tailor-stand/.
 ```
 
 ---
-
-## 3. Outfit stand mannequin art for players without Odyssey (stuff-tinted)
-
-These replace the scripted placeholders in `NoOdyssey/Textures`. They load only when Odyssey is off. The base game draws them as separate layers at fixed paths, so every layer must keep its exact canvas and visible bounds, or clothing and hats won't sit on the mannequin. Don't use or imitate Odyssey's art; this must be an original design.
-
-```text
-Work in E:\Coding\Rimworld\Outfit Stands Plus Forked. Read E:\Coding\Templates\Steam\rimworld\rimworld-art-guide.md and follow it. Look at the current placeholders in NoOdyssey/Textures/Things/Building/OutfitStand/ and the recipe scripts/draw-no-odyssey-art.py: they define the exact framing you must keep. Do not use or reference Ludeon's Odyssey outfit stand art.
-
-Make an original outfit stand mannequin for RimWorld: a tailor's dress form. Egg-shaped featureless head, a torso with gentle shoulders, waist and hips, a short pole and a low round plinth. ALL parts are near-white light grey (principal values about 246 light, 214 mid, 176 shadow), because the game multiplies every layer by the building material's colour (wood, steel, stone). No fixed colours. Dark charcoal contour about 2 px at 128 px, broad flat shading planes, smooth antialiasing, top-down three-quarter camera like vanilla furniture, genuine transparency.
-
-The game draws four separate layers, each a 128x128 PNG in its own canvas, centred on the stand:
-  Base (plinth), drawn 1.4 cells: visible bounds about x 34-92, y 87-122.
-  Body (adult torso + pole), drawn 1.2 cells: about x 39-89, y 43-108 (south/north); about x 43-86 (east, side profile, chest toward the right).
-  BodyChild (smaller torso + pole), drawn 1.2 cells: about x 49-79, y 43-94; east about x 46-82.
-  Head (egg), drawn 1.3 cells and raised 0.34 cells above the stand centre: about x 42-86, y 40-89; east about x 39-89 (leans toward the right).
-Clothing is drawn over the body and hats over the head, so keep the torso within its bounds and the neck at the top centre.
-
-Steps: design the complete mannequin (south view) as one master and show me. After approval, derive north (back) and east (side, facing right) as views of the same object. Then split each view into its four layers along real contours, so the layers composite back into the approved design. Use stand_preview() in scripts/draw-no-odyssey-art.py to composite and check.
-
-Also make the two 64x64 build-menu icons (the composed mannequin, adult and kid) and the 128x128 command icon UI/Commands/SwapOutfits (a shirt with two opposing swap arrows; fixed colours allowed for this one).
-
-Export each file at its exact path and size, overwriting the placeholders (19 files):
-  NoOdyssey/Textures/Things/Building/OutfitStand/OutfitStand_{Base,Body,BodyChild,Head}_{north,east,south}.png
-  NoOdyssey/Textures/Things/Building/OutfitStand/{OutfitStand,KidOutfitStand}_MenuIcon_{north,east,south}.png
-  NoOdyssey/Textures/UI/Commands/SwapOutfits.png
-Make a review sheet with each view composited (adult and kid), tinted with wood brown, steel grey and marble white, at 1x and 2x. Record prompts, sources, hashes and recipe under artwork/no-odyssey-stand/.
-```

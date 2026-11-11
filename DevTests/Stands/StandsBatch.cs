@@ -11,9 +11,8 @@ using Verse.AI;
 
 namespace OutfitStandsPlusForked.DevTests;
 
-// Expected behaviour: the stands work the same with or without Odyssey (README "Odyssey"). Without Odyssey the NoOdyssey load
-// folder supplies the outfit stand defs, the UseOutfitStand/PutApparelOnOutfitStand jobs, text and art, and a patch lets
-// apparel be force-worn onto stands. Mechanical setup: stands are god-mode placed, apparel is put on stands directly and
+// Expected behaviour: Odyssey is required and supplies the outfit stand defs, the UseOutfitStand/PutApparelOnOutfitStand jobs,
+// text and art; the mod adds no substitutes and does not patch Odyssey's gates. Mechanical setup: stands are god-mode placed, apparel is put on stands directly and
 // jobs are ordered directly; the build menu, hauling and the mod's gizmos are not clicked.
 public class StandsBatch : Batch
 {
@@ -103,14 +102,14 @@ public class StandsBatch : Batch
         bool mendingAdded = mending.AddApparel(Make("Apparel_BasicShirt"));
         ctx.Setup($"Developer put a duster on {plain.ThingID} ({plainAdded}), a cowboy hat on {mech.ThingID} ({mechAdded}), a shirt on {mending.ThingID} ({mendingAdded})");
 
-        // Force-wear targeting: core gates stand targets on Odyssey; without Odyssey the mod's patch must re-enable it.
+        // Force-wear targeting comes from Odyssey; the mod must not transpile core's Odyssey gate.
         var targeting = TargetingParameters.ForForceWear(pawn);
         bool canTarget = targeting.CanTarget(new TargetInfo(plain));
         var patchOwners = PatchedOwners();
-        ctx.Begin("osp.force-wear").Expect("standIsTarget", true).Expect("patchApplied", !odyssey)
+        ctx.Begin("osp.force-wear").Expect("standIsTarget", true).Expect("patchApplied", false)
             .Observe("standIsTarget", canTarget).Observe("patchedMethods", patchOwners)
             .Observe("patchApplied", patchOwners != "none")
-            .Check(canTarget && (patchOwners != "none") == !odyssey, "stands are not force-wear targets, or the patch state does not match Odyssey");
+            .Check(odyssey && canTarget && patchOwners == "none", "Odyssey is inactive, stands are not force-wear targets, or the mod patches the Odyssey gate");
 
         // Draw every stand on screen for a while; drawing errors are attributed to this case.
         var render = ctx.Begin("osp.render").Expect("drawn", "all stands visible, no errors").Expect("loggedErrors", 0);

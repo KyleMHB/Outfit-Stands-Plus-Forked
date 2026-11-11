@@ -2,7 +2,14 @@
 
 <!-- Agent read route: read only the newest relevant release; locate older versions by searching `^## ` headings. -->
 
-## 2026-11-11
+## 2026-11-11 (1.1.1)
+
+### Changed
+
+- Odyssey is required again. The no-Odyssey fallback (replacement outfit stand defs, jobs, text and art, and the patch that allowed force-wearing onto stands without Odyssey) is removed: it substituted DLC content, which Ludeon's modding rules forbid. Players without Odyssey must add Odyssey or remove the mod.
+- Bumped assembly version to `1.1.1.0`.
+
+## 2026-11-11 (1.1.0)
 
 ### Changed
 

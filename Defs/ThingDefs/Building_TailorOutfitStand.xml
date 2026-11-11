@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Tailor's outfit stand: unpowered, unlocked by vanilla Complex Clothing, mended by Tailoring colonists.
-  Derives from OutfitStandBase (Odyssey's, or the NoOdyssey copy), so it needs no Odyssey content. The list overrides use
+  Derives from Odyssey's OutfitStandBase; Odyssey is a required dependency. The list overrides use
   Inherit="False" because the base lists Stony stuff and Complex Furniture research that this stand does not want.
 -->
 <Defs>

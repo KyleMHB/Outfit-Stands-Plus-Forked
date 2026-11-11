@@ -87,7 +87,6 @@
         <Compile Include="Commands\OutfitStandsPlusUseGroupCommand.cs" />
         <Compile Include="Commands\OutfitStandsPlusUseCommand.cs" />
         <Compile Include="DefOfs\JobDefOf.cs" />
-        <Compile Include="HarmonyPatches\ForceWearWithoutOdysseyPatch.cs" />
         <Compile Include="HarmonyPatches\OutfitStandsPlusPatches.cs" />
         <Compile Include="Jobs\JobDriver_OutfitStandsPlusReturnToStand.cs" />
         <Compile Include="Jobs\JobDriver_MendTailorStand.cs" />

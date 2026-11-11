@@ -1,15 +1,15 @@
-"""Draw the outfit stand art used when Odyssey is not active.
+"""Mannequin drawing helpers (supersampling, contour, stand layers, menu icons, stand_preview) used by draw-tailor-stand-art.py.
 
-Core's Building_OutfitStand draws fixed texture paths (Things/Building/OutfitStand/OutfitStand_Base, _Body, _BodyChild,
-_Head) plus the build-menu icons and UI/Commands/SwapOutfits. Odyssey ships those files; without it this mod must.
+The mod does not ship the outfit stand textures; Odyssey supplies them. These helpers only produce previews and the tailor's
+stand art.
 Everything here is original vector art drawn with Pillow. Only the canvas size and the visible bounds of each layer
 match the game's layout, so clothing and hats line up with the mannequin the way core expects.
 
 Layers are drawn near-white because core multiplies them by the stand's stuff colour (Cutout shader).
 
-    python scripts/draw-no-odyssey-art.py [OUT_DIR] [--sheet SHEET.png]
+    python scripts/mannequin-art-helpers.py OUT_DIR [--sheet SHEET.png]
 
-OUT_DIR defaults to NoOdyssey/Textures. --sheet also writes a review contact sheet on a grey background.
+OUT_DIR is required. The mod does not ship these textures (Odyssey supplies the stand art); the helpers feed draw-tailor-stand-art.py. --sheet also writes a review contact sheet on a grey background.
 """
 import argparse
 import math
@@ -255,7 +255,7 @@ def contact_sheet(files, path):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    ap.add_argument('out', nargs='?', type=Path, default=ROOT / 'NoOdyssey' / 'Textures')
+    ap.add_argument('out', type=Path)
     ap.add_argument('--sheet', type=Path)
     args = ap.parse_args()
     files = build()

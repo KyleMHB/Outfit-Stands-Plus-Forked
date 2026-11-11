@@ -19,25 +19,17 @@ It keeps stand naming, assignment, and apparel handling tied to the assigned paw
 
 ### Steam Workshop
 
-Subscribe on Steam Workshop and enable **Harmony** and **Outfit Stands Plus Forked** in RimWorld's mod list. Odyssey is optional.
+Subscribe on Steam Workshop and enable **Harmony** and **Outfit Stands Plus Forked** in RimWorld's mod list. Requires the **Odyssey** DLC.
 
 ### Manual Installation
 
 1. Download or clone the repository.
 2. Place the mod folder in your RimWorld `Mods` directory.
-3. Enable **Harmony** and **Outfit Stands Plus Forked**.
+3. Enable **Odyssey**, **Harmony** and **Outfit Stands Plus Forked**.
 
 ## Odyssey
 
-Odyssey is optional. Outfit stands come from Odyssey, but their code is part of the base game, so without Odyssey the `NoOdyssey` folder (loaded by `LoadFolders.xml` only when Odyssey is off) supplies:
-
-- the plain `Building_OutfitStand` and, with Biotech, `Building_KidOutfitStand` (same defNames as Odyssey, so saves keep their stands if Odyssey is added later)
-- the `UseOutfitStand` and `PutApparelOnOutfitStand` jobs and the stand text
-- stand art at the texture paths the base game draws (`Things/Building/OutfitStand/*`, `UI/Commands/SwapOutfits`)
-
-A Harmony patch, applied only without Odyssey, lets apparel be force-worn onto a stand; the base game allows that only with Odyssey. With Odyssey active none of this loads, and the stands use Odyssey's defs and art as before.
-
-The no-Odyssey art and its export recipe are recorded in `artwork/no-odyssey-stand/`. The recipe stages the PNGs for `NoOdyssey/Textures` at the required sizes (128x128 stand layers, 64x64 menu icons, 128x128 command icon). Stand layers are multiplied by the stuff colour, so keep them near-white. `scripts/draw-no-odyssey-art.py` generates the earlier placeholders; its `stand_preview()` function is still used for previews.
+Odyssey is required. Outfit stands, their jobs, text and art come from Odyssey, and this mod's stands derive from Odyssey's `OutfitStandBase`. The mod does not supply substitutes for DLC content or bypass DLC checks (Ludeon's modding rules forbid it).
 
 ## Tailor's outfit stand
 
@@ -51,7 +43,7 @@ The tailor's outfit stand (and, with Biotech, the tailor's kid outfit stand) nee
 - Swapping, returning and auto-use always take the stand over from a mending tailor, who keeps the progress already made.
 - The "Remove tailor's stands" setting hides the buildings. They carry a small sewing-kit overlay and their own menu icon.
 
-The art for these stands is placeholder art drawn by `python scripts/draw-tailor-stand-art.py` (it reuses the helpers of `draw-no-odyssey-art.py`). To replace it, overwrite the PNGs under `Textures/Things/Building/OutfitStand/` at the same paths and sizes:
+The art for these stands is placeholder art drawn by `python scripts/draw-tailor-stand-art.py` (it reuses the drawing helpers in `scripts/mannequin-art-helpers.py`). To replace it, overwrite the PNGs under `Textures/Things/Building/OutfitStand/` at the same paths and sizes:
 
 | File (each in `_north`, `_east`, `_south`; west is east mirrored) | Size | Notes |
 | --- | --- | --- |
@@ -100,7 +92,7 @@ dotnet build .\Source\OutfitStandsPlus\OutfitStandsPlus.csproj -c Release
 
 The project builds against `Krafs.Rimworld.Ref` 1.6.4871 and the .NET Framework 4.7.2 reference assemblies from the local NuGet cache; override `RimWorldManagedPath` or `FrameworkPathOverride` if yours differ.
 
-In-game checks use the shared `../RimWorldDevTests` runner. Batch `osp-stands` checks the stand defs and jobs, art and text, force-wear targeting, drawing, the use and return jobs, and save/reload. Batch `osp-tailor` checks the tailor's stand: defs and art, which apparel is mended, the start threshold and the "mend up to" limit, material cost and cheapest-first choice, forbidden stacks, interruption and stored paid hit points, the toggle and forced order, yielding to swap and auto-use, the needs-cloth message and save/reload. Run both once per mod set (Harmony + Core + this mod, with Biotech on and off, and with Odyssey; the `default`, `biotech` and `odyssey` sets in `DevTests/devtests.json`):
+In-game checks use the shared `../RimWorldDevTests` runner. Batch `osp-stands` checks the stand defs and jobs, art and text, force-wear targeting, drawing, the use and return jobs, and save/reload. Batch `osp-tailor` checks the tailor's stand: defs and art, which apparel is mended, the start threshold and the "mend up to" limit, material cost and cheapest-first choice, forbidden stacks, interruption and stored paid hit points, the toggle and forced order, yielding to swap and auto-use, the needs-cloth message and save/reload. Run both once per mod set (Harmony + Core + Odyssey + this mod, with Biotech off and on; the `default` and `biotech` sets in `DevTests/devtests.json`):
 
 ```powershell
 dotnet build DevTests/OutfitStandsPlusForked.DevTests.csproj -c Release
