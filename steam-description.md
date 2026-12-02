@@ -1,57 +1,49 @@
-[h1]Description[/h1]
-[b]Outfit Stands Plus Forked[/b] improves outfit stand assignment and gear flow while protecting apparel and weapons from unsafe transfers around other mods.
+[b]Unofficial continuation of [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3545172389]Outfit Stands Plus[/url] by khamenman for RimWorld 1.6 and 1.7. Please report problems here, not to the original author.[/b]
 
-[h1]Features[/h1]
+Outfit Stands Plus Forked improves how outfit stands are assigned and how gear moves between a stand and its pawn, and skips transfers that other mods would break.
+
+[b]Mod version:[/b] 1.1.1
+[b]Game versions:[/b] RimWorld 1.6 and 1.7
+[b]Languages:[/b] English
+
+[h2]Changes from the original[/h2]
+
+The original added stand owners, a Return to stand action and the mechanized and mending stands. This fork adds:
+
 [list]
-[*][b]Custom naming:[/b] Name stands automatically from the assigned pawn or rename them manually.
-[*][b]Stand variants:[/b] Supports adult, child, mechanized, and mending stand variants.
-[*][b]Shared group controls:[/b] Use one command for multiple selected eligible pawns while preserving each pawn's Swap or Return mode.
-[*][b]Live apparel-policy sync:[/b] Refresh stand filters from selected apparel policies.
-[*][b]Single-pawn assignment:[/b] Keep each stand assigned to one pawn and repair older multi-pawn assignments.
-[*][b]Safer transfers:[/b] Skip missing, forbidden, locked, forced, incompatible, or otherwise invalid gear instead of dropping or duplicating it.
-[*][b]Optional integrations:[/b] Coordinate with Gear Up And Go and Defensive Positions Forked when loaded.
-[*][b]Tailor's outfit stand:[/b] An unpowered stand unlocked by Complex Clothing. Your Tailoring colonists mend the cloth and leather clothes kept on it for a little cloth or leather, and swapping into an outfit always interrupts them. Start and stop percentages are mod settings. Its sewing-kit art is a placeholder for now.
+[*]Stands named after their assigned pawn, or renamed by you.
+[*]One command for several selected pawns, keeping each pawn's Swap or Return mode.
+[*]Stand filters that follow the pawn's apparel policies and update when the policy changes.
+[*]One pawn per stand. Older multi-pawn assignments are repaired.
+[*]Missing, forbidden, locked, forced or incompatible gear is skipped instead of dropped or duplicated.
+[*]The tailor's outfit stand, which mends clothes.
+[*]Gear jobs that don't clash with Gear Up And Go or Defensive Positions Forked.
 [/list]
 
-[h1]How to Use[/h1]
-Assign a pawn to a stand, choose the stand's apparel policies, and use its gizmos to rename it or control gear flow. For several selected pawns, use the shared assigned-stands command and its right-click options to choose Swap or Return behavior.
+[h2]Tailor's outfit stand[/h2]
 
-[h1]Settings and Configuration[/h1]
-The mod uses stand gizmos, assignments, and selected apparel policies. The mod settings cover the mending stand rate, equip speed, hiding stand types, and the tailor's stand's "start mending below" and "mend up to" percentages. Each tailor's stand also has an "Allow mending" toggle and a right-click "Mend clothes" order.
+An unpowered stand unlocked by Complex Clothing. Colonists who do tailoring mend the cloth and leather clothes kept on it, for a little cloth or leather. Swapping into an outfit interrupts them. Each stand has an Allow mending toggle and a right-click Mend clothes order. Its sewing-kit art is a placeholder for now.
 
-[h1]Requirements and Dependencies[/h1]
+[h2]How to use[/h2]
+
+Assign a pawn to a stand, choose its apparel policies, and use its gizmos to rename it or control gear flow. For several selected pawns, use the shared assigned-stands command and right-click it to choose Swap or Return.
+
+Mod settings cover the mending stand rate, equip speed, hiding stand types, and the tailor's stand start and stop percentages.
+
+[h2]Requirements and compatibility[/h2]
+
 [list]
-[*]RimWorld 1.6 and 1.7.
-[*]Odyssey DLC (required).
-[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url].
+[*]RimWorld 1.6 or 1.7, the Odyssey DLC and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url]. Load after Harmony and Odyssey.
+[*]Biotech is optional. Without it the kid stands don't appear in the build menu, and any you already built still work.
+[*]A user reports that Performance Esmolas' Static Container Optimization stops mending stands from repairing stored items. Turn that option off if yours don't repair.
 [/list]
 
-[h1]Biotech[/h1]
-Without Biotech there are no children, so the kid outfit stands are left out of the build menu; any you already built still work.
+[h2]License[/h2]
 
-[h1]Compatibility, Load Order, Multiplayer, and Save Safety[/h1]
-[list]
-[*][b]Load order:[/b] Load after Harmony and Odyssey.
-[*][b]Optional integrations:[/b] Gear Up And Go and Defensive Positions Forked.
-[*]A user reports that Performance Esmolas' "Static Container Optimization" prevents mending outfit stands from ticking and repairing stored items. Disable that option in Performance Esmolas if your mending stands are not repairing gear.
-[*][b]Transfer safety:[/b] Stand plans are validated again at execution time so stale changes from other mods are skipped safely.
-[*][b]Job safety:[/b] Automatic stand jobs do not start while another supported gear-flow or movement job owns the pawn.
-[/list]
-
-[h1]Fork History[/h1]
-Outfit Stands Plus was created by khamenman. This fork keeps its stand workflow usable with RimWorld 1.6 and 1.7 while adding safer modern gear-flow behavior.
-
-Compared with the upstream mod, this fork adds custom naming across stand variants, single-pawn assignment, shared multi-pawn controls, live apparel-policy syncing, transactional transfer validation, and integrations with Gear Up And Go and Defensive Positions Forked.
-
-[h1]Credits[/h1]
-Original Outfit Stands Plus by khamenman. This fork is maintained by KyleMHB.
-
-[h1]License[/h1]
 This project inherits the original mod's license.
 
-
-[h1]Links[/h1]
-Support me on Ko-fi. This does not imply endorsement by the original authors.
+[h2]Links[/h2]
+[url=https://discord.gg/jSdyTbSYWQ][img]https://img.shields.io/badge/Join_the_Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white[/img][/url]
 
 [url=https://ko-fi.com/I7L525WMJ6][img]https://img.shields.io/badge/Support_me_on_Ko--fi-72a4f2?style=for-the-badge&logo=kofi&logoColor=white[/img][/url]
 [url=https://github.com/KyleMHB/Outfit-Stands-Plus-Forked][img]https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white[/img][/url]
@@ -59,8 +51,5 @@ Support me on Ko-fi. This does not imply endorsement by the original authors.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3724311713]Outfit Stands Plus Forked on Steam Workshop[/url]
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3545172389]Upstream Outfit Stands Plus on Steam Workshop[/url]
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3724294345]Better Pawn Control Forked[/url]
-[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3714050938]Cargo Containers Expanded[/url]
-[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3710884766]Everything Has Quality Reforked[/url]
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3724312502]Gear Up and Go Reforked[/url]
-[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3712317437]Stats Forked[/url]
 [/list]
