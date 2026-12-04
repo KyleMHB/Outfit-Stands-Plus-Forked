@@ -114,7 +114,7 @@ The runner uses the active `ModsConfig.xml`; back it up, set the test list and r
 Support me on Ko-fi. This does not imply endorsement by the original authors.
 
 [![Support me on Ko-fi](https://img.shields.io/badge/Support_me_on_Ko--fi-72a4f2?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/I7L525WMJ6)
-[![GitHub Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/KyleMHB/Outfit-Stands-Plus-Forked)
+[![GitHub Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/kylosu/Outfit-Stands-Plus-Forked)
 - [Upstream Outfit Stands Plus on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3545172389)
 
 - [Better Pawn Control Forked](https://steamcommunity.com/sharedfiles/filedetails/?id=3724294345)
